@@ -3,13 +3,22 @@ import { motion, AnimatePresence } from "motion/react";
 import { Send, Bot, User, Sparkles, Database, FileText } from "lucide-react";
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const apiKey = process.env.GEMINI_API_KEY;
+const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
-export default function AIAdvisorView() {
+interface Props {
+  language?: 'en' | 'es';
+}
+
+export default function AIAdvisorView({ language = 'en' }: Props) {
+  const isES = language === 'es';
+  
   const [messages, setMessages] = useState<{ role: 'user' | 'assistant', content: string }[]>([
     { 
       role: 'assistant', 
-      content: "Hello! I'm your Healthy Foods Program Hub advisor. I can help tie your nonprofit's mission to our data bank of grant-funded proposals. What are you working on today?" 
+      content: isES 
+        ? "¡Hola! Soy su asesor virtual. Puedo ayudarle a automatizar su pequeña empresa en Ecuador con agentes de voz y páginas web. ¿Qué tipo de negocio tiene?"
+        : "Hello! I'm your virtual advisor. I can help you automate your small business with voice agents and static landing pages. What kind of business do you run?" 
     }
   ]);
   const [input, setInput] = useState('');
@@ -23,7 +32,7 @@ export default function AIAdvisorView() {
   }, [messages]);
 
   const handleSend = async () => {
-    if (!input.trim() || !process.env.GEMINI_API_KEY) return;
+    if (!input.trim() || !ai) return;
 
     const userMessage = input.trim();
     setInput('');
@@ -36,12 +45,15 @@ export default function AIAdvisorView() {
         contents: [
           { 
             parts: [
-              { text: `You are the Healthy Foods Program Advisor. You have access to a data bank of successful grant-funded proposals and community programs. 
-              Help the user relate their mission to nutrition and grant success. 
-              Keep responses encouraging, professional, and slightly academic yet accessible.
-              
-              Context: We have scaled from community gardens to medical campuses.
-              User input: ${userMessage}` }
+              { text: isES 
+                ? `Eres un Asesor de Inteligencia Artificial para Pequeñas Empresas en Ecuador. Ayuda al usuario a entender cómo los agentes de voz pueden agendar citas, contestar llamadas y cómo funcionan las páginas web estáticas para SEO local. Responde de forma amable, profesional y ÚNICAMENTE EN ESPAÑOL.
+                
+                Contexto: Estamos empoderando negocios locales (restaurantes, dentistas, clínicas).
+                Input de usuario: ${userMessage}`
+                : `You are an AI Advisor for Small Businesses. Help the user understand how AI voice agents can book calendars, handle calls, and how static landing pages work for local SEO. Keep responses encouraging and professional.
+                
+                Context: We are empowering local businesses (restaurants, dentists, clinics).
+                User input: ${userMessage}` }
             ] 
           }
         ],
@@ -65,9 +77,9 @@ export default function AIAdvisorView() {
               <Sparkles size={18} />
             </div>
             <div>
-              <h2 className="font-serif text-2xl italic leading-none">Strategic AI Advisor</h2>
+              <h2 className="font-serif text-2xl italic leading-none">{isES ? 'Asesor Estratégico de IA' : 'Strategic AI Advisor'}</h2>
               <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.2em] opacity-40 mt-1">
-                Node Connection: Stable
+                {isES ? 'Conexión: Estable' : 'Node Connection: Stable'}
               </div>
             </div>
           </div>
@@ -87,7 +99,7 @@ export default function AIAdvisorView() {
             >
               <div className="flex items-center gap-2 opacity-40">
                 <span className="text-[10px] uppercase font-bold tracking-widest">
-                  {msg.role === 'user' ? 'Inquiry' : 'Advisory Node'}
+                  {msg.role === 'user' ? (isES ? 'Consulta' : 'Inquiry') : (isES ? 'Nodo Asesor' : 'Advisory Node')}
                 </span>
               </div>
               <div className={`max-w-[85%] p-6 text-sm leading-relaxed ${
@@ -101,7 +113,7 @@ export default function AIAdvisorView() {
           ))}
           {isTyping && (
             <div className="flex flex-col gap-2">
-               <span className="text-[10px] uppercase font-bold tracking-widest opacity-40">Processing</span>
+               <span className="text-[10px] uppercase font-bold tracking-widest opacity-40">{isES ? 'Procesando' : 'Processing'}</span>
                <div className="bg-white border border-brand-ink/10 p-6 flex gap-2">
                 <span className="w-1 h-1 bg-brand-sage rounded-full animate-bounce" style={{ animationDelay: '0s' }} />
                 <span className="w-1 h-1 bg-brand-sage rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
@@ -119,7 +131,7 @@ export default function AIAdvisorView() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                placeholder="Enter inquiry for the strategic data bank..." 
+                placeholder={isES ? "Ingrese su consulta para la IA..." : "Enter inquiry for the AI advisor..."}
                 className="w-full bg-transparent outline-none font-serif italic text-xl text-brand-ink placeholder:opacity-30"
               />
             </div>
@@ -127,7 +139,7 @@ export default function AIAdvisorView() {
               onClick={handleSend}
               className="bg-brand-sage hover:bg-brand-ink text-white px-8 py-3 text-[10px] uppercase tracking-[0.2em] font-bold transition-all"
             >
-              Consult
+              {isES ? 'Consultar' : 'Consult'}
             </button>
           </div>
         </div>
@@ -135,15 +147,20 @@ export default function AIAdvisorView() {
 
       <div className="space-y-12">
         <div className="border border-brand-ink p-10 space-y-6">
-          <h3 className="font-serif text-2xl italic">The Data Bank</h3>
-          <p className="text-[10px] uppercase font-bold tracking-[0.2em] opacity-40">Inquiry Templates</p>
+          <h3 className="font-serif text-2xl italic">{isES ? 'El Banco de Casos' : 'The Data Bank'}</h3>
+          <p className="text-[10px] uppercase font-bold tracking-[0.2em] opacity-40">{isES ? 'Plantillas Sugeridas' : 'Inquiry Templates'}</p>
           <div className="flex flex-col gap-4">
-            {[
-              "Relate arts to nutritional metrics?",
-              "Define scalability for school nodes",
-              "Buffalo Medical Campus strategy",
-              "Financial modeling for SF Beta",
-            ].map((q, i) => (
+            {(isES ? [
+              "¿Cómo puede una IA ayudar a mi restaurante?",
+              "¿Qué es una Landing Page estática?",
+              "¿La IA puede hablar español por voz?",
+              "Necesito automatizar mi clínica dental"
+            ] : [
+              "How can AI help my restaurant?",
+              "What is a static landing page?",
+              "Can the AI speak in Spanish on a call?",
+              "I need to automate my dental clinic"
+            ]).map((q, i) => (
               <button 
                 key={i} 
                 onClick={() => setInput(q)}
@@ -161,7 +178,9 @@ export default function AIAdvisorView() {
             RAG Infrastructure v1.4
           </div>
           <p className="text-xs font-sans opacity-60 leading-relaxed italic">
-            "By tying community outreach to verifiable data nodes, we enable a new class of grant-funded scalability."
+            {isES 
+              ? '"Empoderando negocios con agentes conversacionales que agendan citas 24/7."'
+              : '"By tying local business outreach to voice AI nodes, we enable a new class of automated operations."'}
           </p>
         </div>
       </div>

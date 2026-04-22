@@ -9,7 +9,8 @@ import {
   HelpCircle,
   Instagram,
   Twitter,
-  Linkedin
+  Linkedin,
+  Building2
 } from 'lucide-react';
 import { cn } from './lib/utils';
 
@@ -18,17 +19,30 @@ import StorytellingView from './components/StorytellingView';
 import TechnicalView from './components/TechnicalView';
 import AIAdvisorView from './components/AIAdvisorView';
 import PartnershipView from './components/PartnershipView';
+import SmallBusinessView from './components/SmallBusinessView';
 
-const tabs = [
+const tabsEN = [
   { id: 'health', label: 'Outreach & Community', icon: Heart, description: 'Storytelling & Scalability' },
   { id: 'tech', label: 'Technical Infrastructure', icon: Cpu, description: 'Data Points & Analytics' },
   { id: 'network', label: 'Partnership Hub', icon: Globe2, description: 'Global Implementation' },
+  { id: 'business', label: 'Small Business AI', icon: Building2, description: 'Ecuador Expansion' },
   { id: 'advisor', label: 'Grant Advisor', icon: HelpCircle, description: 'AI-Powered Support' },
+];
+
+const tabsES = [
+  { id: 'health', label: 'Impacto Comunitario', icon: Heart, description: 'Escalabilidad Téchnica' },
+  { id: 'tech', label: 'Infraestructura', icon: Cpu, description: 'Datos y Analítica' },
+  { id: 'network', label: 'Alianzas Globales', icon: Globe2, description: 'Implementación' },
+  { id: 'business', label: 'IA para Negocios', icon: Building2, description: 'Expansión Ecuador' },
+  { id: 'advisor', label: 'Asesor Virtual', icon: HelpCircle, description: 'Soporte AI' },
 ];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('health');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [lang, setLang] = useState<'en'|'es'>('en');
+
+  const tabs = lang === 'en' ? tabsEN : tabsES;
 
   return (
     <div className="editorial-frame flex flex-col p-8 sm:p-12 lg:p-16">
@@ -36,26 +50,42 @@ export default function App() {
       
       {/* Header / Navigation */}
       <header className="relative z-10 flex flex-col lg:flex-row justify-between items-start mb-16 gap-8 pl-12">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl text-brand-ink">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-8 h-[1px] bg-brand-ink"></span>
             <p className="text-[11px] uppercase tracking-[0.3em] font-bold text-brand-sage">
-              Network Proposal / 2025.04
+              {lang === 'en' ? 'Network Proposal / 2025.04' : 'Propuesta de Red / 2025.04'}
             </p>
           </div>
           
           <h1 className="text-7xl sm:text-8xl lg:text-9xl font-serif italic leading-[0.85] tracking-tight mb-8">
-            Healthy<br />Foods Hub
+            {lang === 'en' ? 'Healthy\nFoods Hub' : 'Lumina\nEcuador'}
           </h1>
           
-          <p className="text-lg font-serif opacity-70 max-w-sm leading-relaxed">
-            Consolidating community outreach, technical analytics, and AI growth for a global health infrastructure.
+          <p className="text-lg font-serif opacity-70 max-w-sm leading-relaxed whitespace-pre-line">
+            {lang === 'en' 
+              ? 'Consolidating community outreach, technical analytics, and AI growth for a global health infrastructure.'
+              : 'Empoderando pequeñas empresas con agentes de IA y automatización para crecimiento local y reservas.'}
           </p>
         </div>
 
         <div className="text-right flex flex-col items-end gap-6 w-full lg:w-auto">
-          <div className="space-y-1">
-            <p className="text-[11px] uppercase tracking-widest opacity-40 font-bold">Project Identity</p>
+          <div className="flex bg-brand-ink/5 p-1 rounded-full items-center mb-2">
+            <button
+              onClick={() => setLang('en')}
+              className={cn("px-4 py-1.5 text-xs font-bold tracking-widest uppercase rounded-full transition-all", lang === 'en' ? "bg-white text-brand-ink shadow-sm" : "text-brand-ink/40 hover:text-brand-ink")}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLang('es')}
+              className={cn("px-4 py-1.5 text-xs font-bold tracking-widest uppercase rounded-full transition-all", lang === 'es' ? "bg-brand-sage text-white shadow-sm" : "text-brand-ink/40 hover:text-brand-ink")}
+            >
+              ES
+            </button>
+          </div>
+          <div className="space-y-1 mt-[-10px]">
+            <p className="text-[11px] uppercase tracking-widest opacity-40 font-bold">{lang === 'en' ? 'Project Identity' : 'Identidad del Proyecto'}</p>
             <p className="text-4xl font-serif tracking-tighter uppercase leading-tight">Lumina Nexus</p>
             <p className="text-xs font-mono opacity-50">REF: #HFP-2025-SF</p>
           </div>
@@ -140,7 +170,8 @@ export default function App() {
             {activeTab === 'health' && <StorytellingView />}
             {activeTab === 'tech' && <TechnicalView />}
             {activeTab === 'network' && <PartnershipView />}
-            {activeTab === 'advisor' && <AIAdvisorView />}
+            {activeTab === 'business' && <SmallBusinessView language={lang} />}
+            {activeTab === 'advisor' && <AIAdvisorView language={lang} />}
           </motion.div>
         </AnimatePresence>
       </main>
