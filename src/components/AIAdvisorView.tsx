@@ -50,9 +50,9 @@ export default function AIAdvisorView({ language = 'en' }: Props) {
                 
                 Contexto: Estamos empoderando negocios locales (restaurantes, dentistas, clínicas).
                 Input de usuario: ${userMessage}`
-                : `You are an AI Advisor for Small Businesses. Help the user understand how AI voice agents can book calendars, handle calls, and how static landing pages work for local SEO. Keep responses encouraging and professional.
+                : `You are a Strategic AI Advisor. You have access to a data bank of successful grant-funded proposals and community programs. Help the user (like art nonprofits) relate their mission to nutrition data and grant success to receive funding.
                 
-                Context: We are empowering local businesses (restaurants, dentists, clinics).
+                Context: We help nonprofits apply for grants using data intake (participation, nutritional habits). We also empower local businesses with AI capabilities.
                 User input: ${userMessage}` }
             ] 
           }
@@ -156,10 +156,10 @@ export default function AIAdvisorView({ language = 'en' }: Props) {
               "¿La IA puede hablar español por voz?",
               "Necesito automatizar mi clínica dental"
             ] : [
-              "How can AI help my restaurant?",
-              "What is a static landing page?",
-              "Can the AI speak in Spanish on a call?",
-              "I need to automate my dental clinic"
+              "I run an art nonprofit, how does nutrition data help us win grants?",
+              "How can we use our data intake to apply for funding?",
+              "Can the AI help us summarize our community impact?",
+              "I need help organizing our data for an upcoming proposal"
             ]).map((q, i) => (
               <button 
                 key={i} 
